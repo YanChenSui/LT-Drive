@@ -15,9 +15,9 @@
 <p class="eyebrow">LANGUAGE · BEHAVIOR · TIME</p>
 <h1><span>LT-Drive</span><br>Language-Conditioned Temporally<br class="desktop-break"> Controllable Trajectory Generation</h1>
 <p class="lead">Control <em>what</em> happens. Specify <em>when</em> it happens.</p>
-<figure class="demo hero-demo" data-animation="assets/teaser-real-v4.gif" data-still="assets/teaser-real-v4.png">
-<img src="assets/teaser-real-v4.png" width="2520" height="936" alt="The same intersection shown with the recorded ground truth and language-conditioned left-turn and right-turn predictions." fetchpriority="high">
-<div class="figure-controls"><span class="tag">SAME SCENE · DIFFERENT FUTURES</span><button type="button" class="play" aria-pressed="false">Play animation</button></div>
+<figure class="demo hero-demo">
+<video autoplay muted loop playsinline preload="metadata" poster="assets/teaser-real-v4.png" width="2520" height="936" aria-label="The same intersection shown with the recorded ground truth and language-conditioned left-turn and right-turn predictions."><source src="assets/teaser-real-v4.mp4" type="video/mp4">Your browser does not support video playback.</video>
+<div class="figure-controls"><span class="tag">SAME SCENE · DIFFERENT FUTURES</span><button type="button" class="play" aria-pressed="false">Pause</button></div>
 <figcaption>Change the language instruction to explore counterfactual trajectories in the same driving scene.</figcaption>
 </figure>
 </section>
@@ -33,14 +33,14 @@
 <section id="counterfactual" class="section wash"><div class="wrap">
 <div class="section-intro"><p class="eyebrow">COUNTERFACTUAL GENERATION</p><h2>One scene. Different instructions.</h2><p>Keep the observed scene fixed and change the intended behavior.</p></div>
 <div class="case-heading"><h3>Choose a different turn</h3><span>Intersection</span></div>
-<figure class="demo" data-animation="assets/teaser-junction.gif" data-still="assets/teaser-junction.png"><img src="assets/teaser-junction.png" width="2520" height="936" alt="Ground truth, a left-turn prediction, and a right-turn prediction at the same oblique intersection." loading="lazy"><div class="figure-controls"><span class="tag">GROUND TRUTH / LEFT TURN / RIGHT TURN</span><button type="button" class="play" aria-pressed="false">Play animation</button></div></figure>
+<figure class="demo"><video autoplay muted loop playsinline preload="metadata" poster="assets/teaser-junction.png" width="2520" height="936" aria-label="Ground truth, a left-turn prediction, and a right-turn prediction at the same oblique intersection."><source src="assets/teaser-junction.mp4" type="video/mp4">Your browser does not support video playback.</video><div class="figure-controls"><span class="tag">GROUND TRUTH / LEFT TURN / RIGHT TURN</span><button type="button" class="play" aria-pressed="false">Pause</button></div></figure>
 <div class="case-heading"><h3>Change the maneuver</h3><span>Left turn or U-turn</span></div>
-<figure class="demo" data-animation="assets/teaser-uturn.gif" data-still="assets/teaser-uturn.png"><img src="assets/teaser-uturn.png" width="2520" height="936" alt="Ground truth, a left-turn prediction, and a left U-turn prediction with surrounding traffic at a wide junction." loading="lazy"><div class="figure-controls"><span class="tag">GROUND TRUTH / LEFT TURN / U-TURN</span><button type="button" class="play" aria-pressed="false">Play animation</button></div></figure>
+<figure class="demo"><video autoplay muted loop playsinline preload="metadata" poster="assets/teaser-uturn.png" width="2520" height="936" aria-label="Ground truth, a left-turn prediction, and a left U-turn prediction with surrounding traffic at a wide junction."><source src="assets/teaser-uturn.mp4" type="video/mp4">Your browser does not support video playback.</video><div class="figure-controls"><span class="tag">GROUND TRUTH / LEFT TURN / U-TURN</span><button type="button" class="play" aria-pressed="false">Pause</button></div></figure>
 <p class="note">Saved model predictions with road guidance. Ground truth shows the original recorded future; surrounding vehicles follow their recorded motion.</p>
 </div></section>
 <section id="temporal" class="section wrap">
 <div class="section-intro"><p class="eyebrow">TEMPORAL CONTROL</p><h2>The same maneuver, at a different time.</h2><p>Shift the requested turn interval while keeping the scene and initial noise fixed.</p></div>
-<figure class="demo" data-animation="assets/temporal-control.gif" data-still="assets/temporal-control.png"><img src="assets/temporal-control.png" width="2520" height="1044" alt="Left-turn predictions for earlier, original, and later requested intervals: 1.4–4.9, 2.4–5.9, and 3.4–6.9 seconds. Colored time bars show requested intervals." loading="lazy"><div class="figure-controls"><span class="tag">EARLIER / ORIGINAL TIMING / LATER</span><button type="button" class="play" aria-pressed="false">Play animation</button></div><figcaption>Colored bars indicate the requested turn intervals. All three variants play on a shared clock.</figcaption></figure>
+<figure class="demo"><video autoplay muted loop playsinline preload="metadata" poster="assets/temporal-control.png" width="2520" height="1044" aria-label="Left-turn predictions for earlier, original, and later requested intervals: 1.4–4.9, 2.4–5.9, and 3.4–6.9 seconds. Colored time bars show requested intervals."><source src="assets/temporal-control.mp4" type="video/mp4">Your browser does not support video playback.</video><div class="figure-controls"><span class="tag">EARLIER / ORIGINAL TIMING / LATER</span><button type="button" class="play" aria-pressed="false">Pause</button></div><figcaption>Colored bars indicate the requested turn intervals. All three variants play on a shared clock.</figcaption></figure>
 <p class="note">This selected example illustrates how timing changes encounters with recorded traffic. Vehicle overlaps can occur; surrounding vehicles do not react to the generated trajectory.</p>
 </section>
 </main>

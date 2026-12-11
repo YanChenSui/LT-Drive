@@ -1,25 +1,38 @@
 'use strict';
-// Animations are loaded only after an explicit click. Still images remain the
-// default, including for visitors who prefer reduced motion.
-const figures = [...document.querySelectorAll('[data-animation]')];
-function stop(figure) {
-  figure.querySelector('img').src = figure.dataset.still;
+// Muted inline video allows autoplay and true pause/resume at the same frame.
+for (const figure of document.querySelectorAll('.demo')) {
+  const video = figure.querySelector('video');
   const button = figure.querySelector('.play');
-  button.textContent = 'Play animation';
-  button.setAttribute('aria-pressed', 'false');
-}
-for (const figure of figures) {
-  const button = figure.querySelector('.play');
+  let manuallyPaused = false;
+  let resumeAfterHidden = false;
+  function update() {
+    button.textContent = video.paused ? 'Play' : 'Pause';
+    button.setAttribute('aria-pressed', String(video.paused));
+    button.setAttribute('aria-label', `${video.paused ? 'Play' : 'Pause'}: ${video.getAttribute('aria-label')}`);
+  }
+  function play() {
+    const attempt = video.play();
+    if (attempt) attempt.catch(update);
+  }
+  // Set the property as well as the attribute for muted-autoplay compatibility.
+  video.muted = true;
+  video.addEventListener('play', update);
+  video.addEventListener('pause', update);
   button.addEventListener('click', () => {
-    const wasPlaying = button.getAttribute('aria-pressed') === 'true';
-    for (const item of figures) stop(item);
-    if (!wasPlaying) {
-      figure.querySelector('img').src = figure.dataset.animation;
-      button.textContent = 'Stop animation';
-      button.setAttribute('aria-pressed', 'true');
+    manuallyPaused = !video.paused;
+    if (video.paused) play();
+    else video.pause();
+    update();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      resumeAfterHidden = !video.paused;
+      video.pause();
+    } else if (resumeAfterHidden && !manuallyPaused) {
+      resumeAfterHidden = false;
+      play();
     }
   });
+  update();
+  if (!document.hidden) play();
 }
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) for (const figure of figures) stop(figure);
-});
