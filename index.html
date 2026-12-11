@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="LT-Drive: Language-Conditioned Temporally Controllable Trajectory Generation. Explore language-controlled counterfactual futures and temporal control.">
+<meta name="theme-color" content="#ffffff">
+<title>LT-Drive | Language-Conditioned Temporally Controllable Trajectory Generation</title>
+<link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav-shell"><nav class="nav wrap" aria-label="Main navigation"><a class="wordmark" href="#">LT-Drive</a><div><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#counterfactual">Counterfactuals</a><a href="#temporal">Temporal control</a></div></nav></header>
+<main id="main">
+<section class="hero wrap">
+<p class="eyebrow">LANGUAGE · BEHAVIOR · TIME</p>
+<h1><span>LT-Drive</span><br>Language-Conditioned Temporally<br class="desktop-break"> Controllable Trajectory Generation</h1>
+<p class="lead">Control <em>what</em> happens. Specify <em>when</em> it happens.</p>
+<figure class="demo hero-demo" data-animation="assets/teaser-real-v4.gif" data-still="assets/teaser-real-v4.png">
+<img src="assets/teaser-real-v4.png" width="2520" height="936" alt="The same intersection shown with the recorded ground truth and language-conditioned left-turn and right-turn predictions." fetchpriority="high">
+<div class="figure-controls"><span class="tag">SAME SCENE · DIFFERENT FUTURES</span><button type="button" class="play" aria-pressed="false">Play animation</button></div>
+<figcaption>Change the language instruction to explore counterfactual trajectories in the same driving scene.</figcaption>
+</figure>
+</section>
+<section id="abstract" class="section narrow">
+<h2>Abstract</h2>
+<p class="abstract">Controllable traffic simulation requires generating specific driving behaviors for targeted autonomous driving evaluation. Natural language provides an intuitive way to specify these behaviors, but language-conditioned models may still produce plausible trajectories that differ from the requested actions, such as continuing straight instead of turning right. This limits their ability to generate scenarios with specific driving behaviors. However, behavioral correctness alone is insufficient for controllable trajectory generation. Driving instructions may also specify when each behavior should occur, making execution timing an additional requirement for controllable trajectory generation. We propose LT-Drive, a language-conditioned trajectory generation framework that enables control over both <strong>which</strong> behaviors are generated and <strong>when</strong> they occur. To enable temporal control, we associate each instruction with its specified future frames and inject the corresponding language features through frame-wise modulation and masked cross-attention. We also design a trajectory-text scorer on matched and mismatched pairs to provide behavioral supervision for LT-Drive. We further develop a temporally grounded language extension of the Waymo Open Motion Dataset (WOMD) and evaluate instruction following performance under both original and modified instructions. On modified full-horizon instructions, LT-Drive achieves a semantic success rate of 84.08%, compared with 33.93% for the best baseline. On modified segmented instructions, it achieves 49.17% temporal intersection-over-union, compared with 27.66% for the best baseline, while maintaining competitive basic trajectory generation quality.</p>
+</section>
+<section id="method" class="section wrap">
+<div class="section-intro"><p class="eyebrow">METHOD</p><h2>Connecting language, motion, and time</h2><p>Frame-aligned language conditioning guides trajectory generation. A trajectory–text scorer provides behavioral supervision.</p></div>
+<figure class="architecture"><h3>Language-conditioned trajectory generator</h3><object data="assets/generator.pdf#toolbar=0&navpanes=0&view=FitH" type="application/pdf" aria-label="Original trajectory generator architecture diagram"><p>View the <a href="assets/generator.pdf">generator architecture diagram</a>.</p></object><figcaption>Language features enter the generator through frame-wise modulation and masked cross-attention. <a href="assets/generator.pdf" target="_blank" rel="noopener">View full-size diagram</a></figcaption></figure>
+<details class="scorer"><summary>Trajectory–text scorer architecture</summary><figure class="architecture"><object data="assets/scorer.pdf#toolbar=0&navpanes=0&view=FitH" type="application/pdf" aria-label="Original trajectory text scorer architecture diagram"><p>View the <a href="assets/scorer.pdf">scorer architecture diagram</a>.</p></object><figcaption>Matched and mismatched trajectory–text pairs provide behavioral supervision. <a href="assets/scorer.pdf" target="_blank" rel="noopener">View full-size diagram</a></figcaption></figure></details>
+</section>
+<section id="counterfactual" class="section wash"><div class="wrap">
+<div class="section-intro"><p class="eyebrow">COUNTERFACTUAL GENERATION</p><h2>One scene. Different instructions.</h2><p>Keep the observed scene fixed and change the intended behavior.</p></div>
+<div class="case-heading"><h3>Choose a different turn</h3><span>Intersection</span></div>
+<figure class="demo" data-animation="assets/teaser-junction.gif" data-still="assets/teaser-junction.png"><img src="assets/teaser-junction.png" width="2520" height="936" alt="Ground truth, a left-turn prediction, and a right-turn prediction at the same oblique intersection." loading="lazy"><div class="figure-controls"><span class="tag">GROUND TRUTH / LEFT TURN / RIGHT TURN</span><button type="button" class="play" aria-pressed="false">Play animation</button></div></figure>
+<div class="case-heading"><h3>Change the maneuver</h3><span>Left turn or U-turn</span></div>
+<figure class="demo" data-animation="assets/teaser-uturn.gif" data-still="assets/teaser-uturn.png"><img src="assets/teaser-uturn.png" width="2520" height="936" alt="Ground truth, a left-turn prediction, and a left U-turn prediction with surrounding traffic at a wide junction." loading="lazy"><div class="figure-controls"><span class="tag">GROUND TRUTH / LEFT TURN / U-TURN</span><button type="button" class="play" aria-pressed="false">Play animation</button></div></figure>
+<p class="note">Saved model predictions with road guidance. Ground truth shows the original recorded future; surrounding vehicles follow their recorded motion.</p>
+</div></section>
+<section id="temporal" class="section wrap">
+<div class="section-intro"><p class="eyebrow">TEMPORAL CONTROL</p><h2>The same maneuver, at a different time.</h2><p>Shift the requested turn interval while keeping the scene and initial noise fixed.</p></div>
+<figure class="demo" data-animation="assets/temporal-control.gif" data-still="assets/temporal-control.png"><img src="assets/temporal-control.png" width="2520" height="1044" alt="Left-turn predictions for earlier, original, and later requested intervals: 1.4–4.9, 2.4–5.9, and 3.4–6.9 seconds. Colored time bars show requested intervals." loading="lazy"><div class="figure-controls"><span class="tag">EARLIER / ORIGINAL TIMING / LATER</span><button type="button" class="play" aria-pressed="false">Play animation</button></div><figcaption>Colored bars indicate the requested turn intervals. All three variants play on a shared clock.</figcaption></figure>
+<p class="note">This selected example illustrates how timing changes encounters with recorded traffic. Vehicle overlaps can occur; surrounding vehicles do not react to the generated trajectory.</p>
+</section>
+</main>
+<footer class="wrap"><span class="wordmark">LT-Drive</span><span>Language-conditioned trajectory generation</span><a href="#">Back to top</a></footer>
+</body></html>
